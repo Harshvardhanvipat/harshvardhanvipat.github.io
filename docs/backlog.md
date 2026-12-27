@@ -3,6 +3,9 @@
 The seed list for GitHub Issues. Once the issues are created on GitHub, the board becomes the
 source of truth and this file is kept only as the initial plan.
 
+**Seeded 2026-12-27.** GitHub issue number = ticket number + 1 (PR #1 came first). Board:
+https://github.com/users/Harshvardhanvipat/projects/3
+
 ## M0 Foundations
 
 | # | Ticket | Acceptance criteria |

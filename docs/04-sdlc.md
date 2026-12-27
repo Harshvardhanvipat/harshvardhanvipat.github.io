@@ -58,3 +58,18 @@ force pushes and deletion.
 
 Acceptance criteria met · CI green · docs updated if behaviour changed · works without JS and
 with reduced motion · checked on mobile.
+
+## Tracker setup (done 2026-12-27, issue #8)
+
+- **Labels and milestones:** `area:*`, `type:*` and milestones M0–M4, created by
+  `scripts/seed_tracker.py`.
+- **Issues:** seeded from `docs/backlog.md` with
+  `python3 scripts/seed_tracker.py docs/backlog.md` (`--dry` previews them). GitHub issue number =
+  backlog ticket number + 1, because PR #1 came first.
+- **Board:** [Portfolio site](https://github.com/users/Harshvardhanvipat/projects/3), linked to the
+  repo:
+  - `gh project create --owner Harshvardhanvipat --title "Portfolio site"`
+  - `gh project link 3 --owner Harshvardhanvipat --repo Harshvardhanvipat/harshvardhanvipat.github.io`
+  - Status options set to Backlog / Ready / In progress / In review / Done with the GraphQL
+    `updateProjectV2Field` mutation.
+  - Items added with `gh project item-add`.
