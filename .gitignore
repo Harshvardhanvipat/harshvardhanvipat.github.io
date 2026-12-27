@@ -1,0 +1,24 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+worker/.wrangler/
+coverage/
+.lighthouseci/
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# terraform
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
+
+# local tooling
+.superpowers/
+.DS_Store
+*.log
