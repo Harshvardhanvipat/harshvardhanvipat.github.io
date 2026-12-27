@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+# Docs and templates are prose; keep their hand formatting.
+*.md
+.superpowers/
