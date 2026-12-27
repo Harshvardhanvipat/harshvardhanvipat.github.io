@@ -77,3 +77,28 @@ with reduced motion · checked on mobile.
   - Status options set to Backlog / Ready / In progress / In review / Done with the GraphQL
     `updateProjectV2Field` mutation.
   - Items added with `gh project item-add`.
+
+### Applying the `main` ruleset
+
+The ruleset lives in `.github/rulesets/protect-main.json`, so it's reviewed like code. Apply it
+or update it with:
+
+```sh
+# create (first time)
+gh api -X POST repos/Harshvardhanvipat/harshvardhanvipat.github.io/rulesets \
+  --input .github/rulesets/protect-main.json
+# update (later): find the id, then PUT
+gh api repos/Harshvardhanvipat/harshvardhanvipat.github.io/rulesets --jq '.[] | "\(.id) \(.name)"'
+gh api -X PUT repos/Harshvardhanvipat/harshvardhanvipat.github.io/rulesets/<id> \
+  --input .github/rulesets/protect-main.json
+# delete merged branches automatically
+gh repo edit Harshvardhanvipat/harshvardhanvipat.github.io --delete-branch-on-merge
+```
+
+What it enforces: a PR is required, with 0 approvals (solo owner, and GitHub blocks
+self-approval). Review conversations must be resolved. The `check` job from GitHub Actions
+(app id 15368) must pass and the branch must be up to date. No force pushes, no deletion of
+`main`, and no bypass, including for the owner.
+
+**Order matters:** apply it only after PRs that predate `ci.yml` are merged. Otherwise their
+required `check` never reports and they can't merge.
