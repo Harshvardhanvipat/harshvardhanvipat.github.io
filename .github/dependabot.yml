@@ -10,6 +10,11 @@ updates:
       tooling:
         patterns: ['eslint*', '@eslint/*', 'typescript*', 'prettier*', 'vitest', 'globals']
     labels: ['type:chore', 'area:ci']
+    ignore:
+      # @astrojs/check (latest 0.9.12) peers on typescript ^5 || ^6, so TypeScript 7 breaks
+      # `npm ci` (#41). Remove this once @astrojs/check supports TypeScript 7.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
