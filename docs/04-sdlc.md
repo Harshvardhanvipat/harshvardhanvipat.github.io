@@ -51,7 +51,11 @@ force pushes and deletion.
 
 ## Releases
 
-- Merge to `main` → Actions builds and deploys to GitHub Pages.
+- Merge to `main` → `.github/workflows/deploy.yml` builds and deploys to GitHub Pages.
+- The Pages source is **GitHub Actions**. It was switched from the legacy branch build on
+  2026-12-28 with `gh api -X PUT repos/Harshvardhanvipat/harshvardhanvipat.github.io/pages -f build_type=workflow`.
+- Deploys run one at a time and are never cancelled mid-publish. It can also be run by hand
+  (`workflow_dispatch`).
 - Milestone completion is noted in the roadmap and the learning log.
 
 ## Definition of done
