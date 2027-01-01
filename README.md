@@ -38,6 +38,16 @@ It does two jobs:
 Astro + TypeScript, deployed to GitHub Pages by GitHub Actions. A Cloudflare Worker serves live
 status data. See [docs/03-architecture.md](docs/03-architecture.md).
 
+## Run it locally
+
+```sh
+fnm use            # Node version from .node-version
+npm install
+npm run dev        # http://localhost:4321
+npm run check      # type check
+npm run build      # static output in dist/
+```
+
 ## Licence
 
 Code is [MIT](LICENSE). Written content and resume material © Harshvardhan Vipat.

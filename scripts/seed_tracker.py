@@ -98,4 +98,4 @@ for n, title, ac, ms in tickets:
     url = gh(*args)
     created[n] = url
     print(n, url)
-json.dump(created, open(BACKLOG + ".created.json", "w"))
+print(json.dumps(created, indent=2))
